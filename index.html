@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroCRM - Astrologer Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>✨ AstroCRM</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-target="clients">👥 Clients</button>
+                <button class="nav-btn" data-target="appointments">🗓️ Appointments</button>
+            </nav>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="content">
+            <div class="content-wrapper">
+                <header class="top-header">
+                    <div>
+                        <h1>Welcome, Astrologer</h1>
+                        <p class="subtitle">Here is your daily overview</p>
+                    </div>
+                    <div class="top-header-right">
+                        <p id="current-date"></p>
+                    </div>
+                </header>
+                
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Clients</h3>
+                            <p id="stat-clients">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Upcoming Appointments</h3>
+                            <p id="stat-appointments">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Today's Consultations</h3>
+                            <p id="stat-today">0</p>
+                        </div>
+                    </div>
+                </section>
+
+            <!-- Clients View -->
+            <section id="clients" class="view-section">
+                <div class="section-header">
+                    <h2>Client Directory</h2>
+                    <button class="primary-btn" onclick="openClientModal()">+ Add Client</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Birth Details</th><!-- Combined DOB, TOB, Location -->
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Appointments View -->
+            <section id="appointments" class="view-section">
+                <div class="section-header">
+                    <h2>Consultations</h2>
+                    <button class="primary-btn" onclick="openAppointmentModal()">+ Book Appointment</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Client Name</th>
+                                <th>Consultation Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Add Client Modal -->
+    <div id="client-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="client-modal-title">Add New Client</h2>
+                <button class="close-btn" onclick="closeModal('client-modal')">&times;</button>
+            </div>
+            <form id="client-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="client-dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time of Birth</label>
+                        <input type="time" id="client-tob" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Place of Birth (City/Country)</label>
+                    <input type="text" id="client-pob" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number / Email</label>
+                    <input type="text" id="client-contact" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="primary-btn">Save Client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Appointment Modal -->
+    <div id="appointment-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="appointment-modal-title">Book Appointment</h2>
+                <button class="close-btn" onclick="closeModal('appointment-modal')">&times;</button>
+            </div>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label>Select Client</label>
+                    <select id="apt-client-id" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="apt-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="apt-time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Consultation Type (e.g., Horoscope Reading, Matchmaking)</label>
+                    <input type="text" id="apt-type" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="primary-btn">Schedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
